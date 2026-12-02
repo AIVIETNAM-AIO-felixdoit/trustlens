@@ -1,0 +1,9 @@
+.env
+node_modules/
+video/frames/
+video/clips/
+video/preview/
+video/*.wav
+video/*.mp4
+__pycache__/
+.vscode/

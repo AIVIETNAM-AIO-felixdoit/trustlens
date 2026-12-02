@@ -1,0 +1,9 @@
+{
+  "name": "trustlens",
+  "version": "1.0.0",
+  "description": "AI scam shield: on-device transformer + OCR + fraud-pattern engine, with an optional LLM assistant",
+  "type": "module",
+  "private": true,
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

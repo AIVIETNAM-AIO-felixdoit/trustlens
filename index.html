@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrustLens — AI Scam Shield</title>
+<meta name="description" content="TrustLens detects scam messages with on-device AI. Paste a text or drop a screenshot and see every red flag explained.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M32 4 8 13v17c0 15 10 26 24 30 14-4 24-15 24-30V13Z' fill='%2322d3ee'/><circle cx='32' cy='30' r='9' fill='%230b1020'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
+</head>
+<body>
+<div class="bg"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="grid"></div></div>
+
+<header class="nav">
+  <a class="brand" href="#">
+    <svg viewBox="0 0 64 64" width="30" height="30"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><path d="M32 4 8 13v17c0 15 10 26 24 30 14-4 24-15 24-30V13Z" fill="url(#lg)"/><circle cx="32" cy="30" r="10" fill="#0b1020"/><circle cx="32" cy="30" r="4.5" fill="#22d3ee"/></svg>
+    <span>Trust<b>Lens</b></span>
+  </a>
+  <nav>
+    <a href="#analyze">Analyze</a>
+    <a href="#dojo">Scam Dojo</a>
+    <a href="#how">How it works</a>
+  </nav>
+  <div class="ai-chip" id="aiChip"><span class="dot"></span><span id="aiStatus">AI engine: starting…</span></div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="pill">🛡️ On-device AI · Private by default</div>
+    <h1>See through scams<br><span class="grad">before they see you.</span></h1>
+    <p class="lead">Paste a suspicious text, email or drop a screenshot. TrustLens combines an on-device language model with a fraud-pattern engine to score the risk and <b>show you exactly why</b>, in plain language.</p>
+    <div class="stats">
+      <div><b>$1T+</b><span>lost to scams worldwide in one year<br><i>(Global Anti-Scam Alliance, 2024)</i></span></div>
+      <div><b>0</b><span>uploads needed to score a message.<br>Detection runs in your browser</span></div>
+      <div><b>&lt;1s</b><span>to analyze a message<br>once the model is loaded</span></div>
+    </div>
+  </section>
+
+  <section id="analyze" class="analyzer">
+    <div class="card input-card">
+      <div class="tabs">
+        <button class="tab active" data-tab="text">✍️ Paste message</button>
+        <button class="tab" data-tab="image">🖼️ Screenshot</button>
+      </div>
+      <div class="tab-body" id="tab-text">
+        <textarea id="msg" spellcheck="false" placeholder="Paste an SMS, WhatsApp, Zalo, email or DM here…"></textarea>
+        <div class="samples">
+          <span>Try:</span>
+          <button class="chip" data-sample="bank">🏦 Bank alert</button>
+          <button class="chip" data-sample="parcel">📦 Parcel fee</button>
+          <button class="chip" data-sample="job">💼 Job offer</button>
+          <button class="chip" data-sample="family">👨‍👩‍👧 "Hi Mum"</button>
+          <button class="chip" data-sample="legit">✅ Real message</button>
+          <button class="chip" data-sample="vi">🇻🇳 Tiếng Việt</button>
+        </div>
+      </div>
+      <div class="tab-body hidden" id="tab-image">
+        <label class="drop" id="drop">
+          <input type="file" id="file" accept="image/*" hidden>
+          <div class="drop-inner" id="dropInner">
+            <div class="drop-ico">📷</div>
+            <b>Drop a screenshot here</b>
+            <span>or click to choose. AI reads the text (OCR) on your device</span>
+            <button type="button" class="chip" id="sampleShot">Use sample screenshot</button>
+          </div>
+          <img id="preview" class="hidden" alt="screenshot preview">
+          <div class="scanline hidden" id="scanline"></div>
+        </label>
+        <div class="ocr-status" id="ocrStatus"></div>
+      </div>
+      <button class="cta" id="analyzeBtn"><span>Analyze with AI</span><svg viewBox="0 0 24 24" width="20" height="20"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+
+    <div class="card result-card" id="result">
+      <div class="empty" id="emptyState">
+        <div class="radar"><span></span><span></span><span></span></div>
+        <h3>Waiting for a message</h3>
+        <p>Your risk report will appear here, with every red flag highlighted and explained.</p>
+      </div>
+      <div class="report hidden" id="report">
+        <div class="report-top">
+          <div class="gauge">
+            <svg viewBox="0 0 200 200">
+              <circle cx="100" cy="100" r="84" class="g-bg"/>
+              <circle cx="100" cy="100" r="84" class="g-fg" id="gArc"/>
+            </svg>
+            <div class="g-val"><b id="gNum">0</b><span>risk score</span></div>
+          </div>
+          <div class="verdict-box">
+            <div class="verdict" id="verdict">—</div>
+            <p id="verdictLine"></p>
+            <div class="actions">
+              <button class="ghost" id="speakBtn">🔊 Read aloud</button>
+              <button class="ghost" id="shareBtn">📣 Warn my family</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="assist hidden" id="assist">
+          <div class="assist-head">
+            <span class="assist-ico">✨</span>
+            <div><b>TrustLens AI Assistant</b><small id="assistModel">LLM · explains in your language</small></div>
+            <button class="assist-go" id="assistGo">Explain with AI</button>
+          </div>
+          <p class="assist-note" id="assistNote">🔒 Scoring stays on your device. The assistant sends this message to a cloud AI model. Remove personal details first.</p>
+          <div class="chat hidden" id="chat"></div>
+          <div class="chat-tools hidden" id="chatTools">
+            <div class="chat-chips" id="chatChips">
+              <button class="chip" data-q="I already clicked the link. What should I do right now?">😰 I already clicked…</button>
+              <button class="chip" data-q="How can I safely check if this is really from them?">🔍 How do I verify?</button>
+              <button class="chip" data-q="Explain this simply for my grandmother, in 3 short sentences.">👵 Explain for grandma</button>
+              <button class="chip" data-q="Giải thích bằng tiếng Việt giúp tôi.">🇻🇳 Tiếng Việt</button>
+            </div>
+            <form class="chat-input" id="chatForm"><input id="chatIn" autocomplete="off" placeholder="Ask a follow-up question…" maxlength="600"><button aria-label="Send">➤</button></form>
+          </div>
+        </div>
+
+        <h4>Red flags in the message</h4>
+        <div class="highlight" id="highlight"></div>
+
+        <div class="cols">
+          <div>
+            <h4>🧠 AI signal breakdown</h4>
+            <div id="signals" class="signals"></div>
+          </div>
+          <div>
+            <h4>🔗 Link inspection</h4>
+            <div id="links" class="links"></div>
+          </div>
+        </div>
+
+        <h4>Why it looks risky</h4>
+        <ul id="reasons" class="reasons"></ul>
+
+        <h4>What to do now</h4>
+        <ol id="advice" class="advice"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="dojo" class="dojo">
+    <div class="sec-head">
+      <div class="pill">🥋 Scam Dojo</div>
+      <h2>Train your scam instincts</h2>
+      <p>8 real-world style messages. Scam or legit? Make the call, then let TrustLens explain the clues.</p>
+    </div>
+    <div class="card dojo-card" id="dojoCard">
+      <div class="dojo-top"><span id="dojoRound">Round 1 / 8</span><span id="dojoScore">Score 0</span></div>
+      <div class="dojo-progress"><i id="dojoBar"></i></div>
+      <div class="phone">
+        <div class="phone-head"><span class="avatar" id="dojoAvatar">?</span><div><b id="dojoFrom">Unknown</b><small id="dojoVia">SMS</small></div></div>
+        <div class="bubble" id="dojoMsg"></div>
+      </div>
+      <div class="dojo-btns" id="dojoBtns">
+        <button class="btn-scam" data-guess="scam">🚩 Scam</button>
+        <button class="btn-legit" data-guess="legit">✅ Legit</button>
+      </div>
+      <div class="dojo-reveal hidden" id="dojoReveal">
+        <div class="reveal-head" id="revealHead"></div>
+        <p id="revealText"></p>
+        <button class="cta small" id="dojoNext">Next message →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="how">
+    <div class="sec-head">
+      <div class="pill">⚙️ Under the hood</div>
+      <h2>Hybrid AI, explainable by design</h2>
+    </div>
+    <div class="steps">
+      <div class="card step"><span>01</span><h3>Read</h3><p>Text is pasted, or extracted from a screenshot by an on-device OCR neural network (Tesseract LSTM).</p></div>
+      <div class="card step"><span>02</span><h3>Understand</h3><p>A transformer language model (MobileBERT-MNLI, via Transformers.js + ONNX/WASM) runs zero-shot classification for six scam tactics.</p></div>
+      <div class="card step"><span>03</span><h3>Verify</h3><p>A fraud-pattern engine checks 60+ English & Vietnamese tactics, plus lookalike domains, risky TLDs, URL shorteners and raw-IP links.</p></div>
+      <div class="card step"><span>04</span><h3>Explain</h3><p>Signals are fused into one risk score and every flag is highlighted. An optional LLM assistant (via OpenRouter) explains the result and answers follow-ups in your language.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>Built for ML Empowerment Build Challenge 4.0 · TrustLens is an educational aid. When in doubt, contact the organization through its official number.</footer>
+
+<div class="toast" id="toast"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

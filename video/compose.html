@@ -1,0 +1,376 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#04070f;font-family:Inter,sans-serif;color:#e8ecff}
+.abs{position:absolute}
+#stage{position:absolute;inset:0;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(120px);opacity:.5}
+#grid{position:absolute;inset:-100px;background-image:linear-gradient(rgba(148,163,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,255,.10) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse at 50% 45%,#000 10%,transparent 70%)}
+.scene{position:absolute;inset:0;opacity:0}
+.grad{background:linear-gradient(90deg,#22d3ee,#a78bfa 55%,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* S1 phone */
+#phone{position:absolute;left:330px;top:90px;width:470px;height:960px;border-radius:64px;background:#0b0f1d;border:10px solid #1c2236;box-shadow:0 0 0 2px #2c3552,0 60px 140px -20px rgba(0,0,0,.9),0 0 120px -20px rgba(34,211,238,.25);overflow:hidden}
+#phone .wall{position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,#3b2a7a,transparent 55%),radial-gradient(circle at 80% 70%,#0e5a7a,transparent 55%),#0b1020}
+#phone .clock{position:absolute;top:120px;width:100%;text-align:center;font-size:96px;font-weight:300;letter-spacing:-2px}
+#phone .date{position:absolute;top:96px;width:100%;text-align:center;font-size:20px;font-weight:600;opacity:.8}
+#phone .notch{position:absolute;top:14px;left:50%;width:130px;height:34px;margin-left:-65px;border-radius:20px;background:#000}
+.notif{position:absolute;left:18px;right:18px;padding:16px 18px;border-radius:24px;background:rgba(30,36,60,.82);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.08);box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.notif .h{display:flex;align-items:center;gap:10px;font-size:15px;color:#aab3d6;margin-bottom:6px}
+.notif .h i{width:26px;height:26px;border-radius:7px;background:#34c759;display:grid;place-items:center;font-style:normal;font-size:14px}
+.notif .h span{margin-left:auto}
+.notif b{display:block;font-size:17px;margin-bottom:3px}
+.notif p{font-size:16px;line-height:1.38;color:#e1e6ff}
+#s1t{position:absolute;left:930px;top:360px;width:860px}
+#s1t h2{font-size:104px;font-weight:900;letter-spacing:-.05em;line-height:1}
+#s1t p{font-size:34px;color:#93a0c6;margin-top:24px;font-weight:500}
+
+/* S2 */
+#money{position:absolute;left:0;right:0;top:300px;text-align:center;font-size:150px;font-weight:900;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#money span{background:linear-gradient(180deg,#fff,#fda4af 70%,#f43f5e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 40px rgba(244,63,94,.35))}
+#moneySub{position:absolute;left:0;right:0;top:500px;text-align:center;font-size:42px;font-weight:600;color:#cbd5ff}
+#moneySrc{position:absolute;left:0;right:0;top:568px;text-align:center;font-size:20px;color:#7d89ad;font-family:'JetBrains Mono',monospace}
+.who{position:absolute;top:640px;width:440px;padding:30px;border-radius:28px;background:rgba(18,25,48,.7);border:1px solid rgba(148,163,255,.18);text-align:center;box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
+.who .e{font-size:72px}
+.who b{display:block;font-size:30px;margin-top:8px;letter-spacing:-.02em}
+.who small{font-size:19px;color:#93a0c6}
+
+/* S3 logo */
+#logo{position:absolute;left:50%;top:50%;width:1200px;margin-left:-600px;text-align:center;transform:translateY(-50%)}
+#shield{width:220px;height:220px;margin:0 auto;filter:drop-shadow(0 0 60px rgba(34,211,238,.6))}
+#word{font-size:150px;font-weight:800;letter-spacing:-.05em;margin-top:18px;line-height:1}
+#word b{font-weight:900}
+#tagl{font-size:40px;color:#b7c1e6;margin-top:22px;font-weight:500}
+.ring{position:absolute;left:50%;top:50%;border:3px solid #22d3ee;border-radius:50%}
+
+/* app frame */
+#appwrap{position:absolute;left:50%;top:50%;width:1660px;height:978px;margin:-500px 0 0 -830px;perspective:2200px}
+#appframe{width:100%;height:100%;border-radius:22px;overflow:hidden;background:#0a0f20;border:1px solid rgba(148,163,255,.25);box-shadow:0 80px 160px -40px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.04),0 0 140px -30px rgba(34,211,238,.35);transform-origin:50% 60%}
+#chrome{height:44px;background:#11172b;display:flex;align-items:center;padding:0 18px;gap:9px;border-bottom:1px solid rgba(148,163,255,.14)}
+#chrome i{width:13px;height:13px;border-radius:50%;display:block}
+#url{margin-left:22px;flex:1;max-width:620px;height:28px;border-radius:9px;background:#0a0f20;color:#93a0c6;font-size:14px;display:flex;align-items:center;padding:0 14px;font-family:'JetBrains Mono',monospace}
+#viewport{position:relative;width:1660px;height:934px;overflow:hidden}
+#zoomer{position:absolute;left:0;top:0;width:1660px;height:934px;transform-origin:0 0}
+#clip{width:1660px;height:934px;display:block}
+#tag{position:absolute;left:84px;top:-2px;display:flex;align-items:center;gap:16px;padding:14px 26px 14px 16px;border-radius:20px;background:rgba(8,12,28,.88);border:1px solid rgba(34,211,238,.4);box-shadow:0 20px 50px rgba(0,0,0,.6);backdrop-filter:blur(10px);z-index:5}
+#tag .n{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:22px;color:#04121a;background:linear-gradient(90deg,#22d3ee,#a78bfa);border-radius:11px;padding:6px 12px}
+#tag .l{font-size:30px;font-weight:800;letter-spacing:-.02em}
+
+/* captions */
+#cap{position:absolute;left:0;right:0;bottom:56px;text-align:center;z-index:20}
+#cap div{display:inline-block;padding:14px 30px;border-radius:18px;background:rgba(4,7,15,.78);border:1px solid rgba(148,163,255,.16);font-size:44px;font-weight:800;letter-spacing:-.02em;backdrop-filter:blur(8px);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+#cap span{color:rgba(232,236,255,.38);transition:none}
+#cap span.on{color:#fff}
+#cap span.now{color:#67e8f9;text-shadow:0 0 24px rgba(34,211,238,.6)}
+
+/* S11 */
+#techH{position:absolute;left:0;right:0;top:170px;text-align:center;font-size:96px;font-weight:900;letter-spacing:-.05em}
+#techH span{display:inline-block;margin:0 14px}
+.tc{position:absolute;width:270px;height:210px;padding:26px;border-radius:28px;background:rgba(18,25,48,.72);border:1px solid rgba(148,163,255,.2);box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
+.tc .e{font-size:50px}
+.tc b{display:block;font-size:24px;margin-top:12px;letter-spacing:-.02em}
+.tc small{font-size:18px;color:#93a0c6;font-family:'JetBrains Mono',monospace}
+
+/* S12 */
+#out{position:absolute;left:0;right:0;top:250px;text-align:center}
+#out .sh{width:150px;height:150px;margin:0 auto;filter:drop-shadow(0 0 50px rgba(34,211,238,.6))}
+#out h1{font-size:120px;font-weight:800;letter-spacing:-.05em;margin-top:10px;line-height:1}
+#out h1 b{font-weight:900}
+#slog{font-size:58px;font-weight:800;margin-top:34px;letter-spacing:-.03em}
+#slog span{display:inline-block;margin:0 12px}
+#credit{font-size:24px;color:#8792b8;margin-top:46px;font-family:'JetBrains Mono',monospace}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:50;pointer-events:none}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55));z-index:40;pointer-events:none}
+#fade{position:absolute;inset:0;background:#000;opacity:0;z-index:60}
+</style></head>
+<body>
+<div id="stage">
+  <div id="bg" class="abs" style="inset:0">
+    <div class="orb" id="o1" style="width:760px;height:760px;background:#1d4ed8"></div>
+    <div class="orb" id="o2" style="width:680px;height:680px;background:#7c3aed"></div>
+    <div class="orb" id="o3" style="width:560px;height:560px;background:#0891b2"></div>
+    <div id="grid"></div>
+  </div>
+
+  <div class="scene" id="S1">
+    <div id="phone"><div class="wall"></div><div class="notch"></div>
+      <div class="date">Wednesday, December 2</div><div class="clock">9:41</div>
+      <div class="notif" id="n1" style="top:330px"><div class="h"><i>💬</i>MESSAGES<span>now</span></div><b>NORTHBANK</b><p>Your account has been locked. Verify within 2 hours: northbank-secure.support/verify</p></div>
+      <div class="notif" id="n2" style="top:500px"><div class="h"><i>💬</i>MESSAGES<span>now</span></div><b>QuickShip</b><p>Parcel on hold. Pay the $2.99 customs fee: bit.ly/qs-redeliver</p></div>
+      <div class="notif" id="n3" style="top:650px"><div class="h"><i style="background:#25d366">📱</i>WHATSAPP<span>now</span></div><b>+44 7700 900461</b><p>Hi Mum, this is my new number. Can you transfer $850? Don't tell Dad 🙏</p></div>
+    </div>
+    <div id="s1t"><h2>Sound<br><span class="grad">familiar?</span></h2><p>Scam texts look more real every day.</p></div>
+  </div>
+
+  <div class="scene" id="S2">
+    <div id="money"><span id="moneyNum">$0</span></div>
+    <div id="moneySub">stolen by scammers in a single year</div>
+    <div id="moneySrc">source: Global Anti-Scam Alliance, 2024</div>
+    <div class="who" id="w1" style="left:250px"><div class="e">👵</div><b>Our grandparents</b><small>targeted by fake banks & officials</small></div>
+    <div class="who" id="w2" style="left:740px"><div class="e">👨‍👩‍👧</div><b>Our parents</b><small>"Hi Mum, new number" scams</small></div>
+    <div class="who" id="w3" style="left:1230px"><div class="e">🎓</div><b>Students abroad</b><small>fake jobs, visa & parcel fees</small></div>
+  </div>
+
+  <div class="scene" id="S3">
+    <div class="ring" id="r1"></div><div class="ring" id="r2"></div>
+    <div id="logo">
+      <svg id="shield" viewBox="0 0 64 64"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><path d="M32 4 8 13v17c0 15 10 26 24 30 14-4 24-15 24-30V13Z" fill="url(#lg)"/><circle cx="32" cy="30" r="10" fill="#0b1020"/><circle cx="32" cy="30" r="4.5" fill="#22d3ee"/></svg>
+      <div id="word">Trust<b class="grad">Lens</b></div>
+      <div id="tagl">See through scams <b style="color:#fff">before they see you.</b></div>
+    </div>
+  </div>
+
+  <div class="scene" id="SAPP">
+    <div id="appwrap"><div id="appframe">
+      <div id="chrome"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><div id="url">🔒 trustlens.app</div></div>
+      <div id="viewport"><div id="zoomer"><img id="clip"></div></div>
+    </div></div>
+    <div id="tag"><span class="n" id="tagN">01</span><span class="l" id="tagL">Paste &amp; analyze</span></div>
+  </div>
+
+  <div class="scene" id="S11">
+    <div id="techH"><span id="th1">Private.</span><span id="th2" class="grad">Explainable.</span><span id="th3">Free.</span></div>
+    <div class="tc" id="t1"><div class="e">🧠</div><b>MobileBERT-MNLI</b><small>zero-shot transformer</small></div>
+    <div class="tc" id="t2"><div class="e">⚡</div><b>Transformers.js</b><small>ONNX Runtime · WASM</small></div>
+    <div class="tc" id="t3"><div class="e">👁️</div><b>Tesseract OCR</b><small>LSTM neural net</small></div>
+    <div class="tc" id="t4"><div class="e">🛡️</div><b>60+ scam patterns</b><small>English + Tiếng Việt</small></div>
+    <div class="tc" id="t5"><div class="e">🔒</div><b>Private by default</b><small>scoring stays on device</small></div>
+    <div class="tc" id="t6"><div class="e">✨</div><b>Nemotron 3 LLM</b><small>assistant · OpenRouter</small></div>
+  </div>
+
+  <div class="scene" id="S12">
+    <div id="out">
+      <svg class="sh" viewBox="0 0 64 64"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><path d="M32 4 8 13v17c0 15 10 26 24 30 14-4 24-15 24-30V13Z" fill="url(#lg2)"/><circle cx="32" cy="30" r="10" fill="#0b1020"/><circle cx="32" cy="30" r="4.5" fill="#22d3ee"/></svg>
+      <h1>Trust<b class="grad">Lens</b></h1>
+      <div id="slog"><span id="p1">Pause.</span><span id="p2">Check.</span><span id="p3" class="grad">Stay safe.</span></div>
+      <div id="credit">ML Empowerment Build Challenge 4.0 · on-device AI for social good</div>
+    </div>
+  </div>
+
+  <div id="cap"></div>
+  <div id="vig"></div>
+  <div id="flash"></div>
+  <div id="fade"></div>
+</div>
+
+<script>
+const META = window.META, NFRAMES = window.NFRAMES;
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const eo = k => 1 - Math.pow(1 - k, 3);
+const eio = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const back = k => { const c = 1.70158, c3 = c + 1; return 1 + c3 * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+const lerp = (a, b, k) => a + (b - a) * k;
+
+// ---------- timeline ----------
+const VO = { s1: .5, s2: 4.7, s3: 13.7, s4: 20.7, s5: 28.2, s6: 34.6, s6b: 41.3, s7: 53.5, s8: 60.1, s9: 65.6, s10: 75.5, s11: 83.3, s12: 90.6 };
+window.VO = VO;
+const END = 97.7;
+const SC = { S1: [0, 4.4], S2: [4.4, 13.4], S3: [13.4, 16.4], SAPP: [16.4, 83.0], S11: [83.0, 90.2], S12: [90.2, END] };
+
+// clip scenes: segs = [clipFrom, clipTo, rate]
+const CL = [
+  { name: 'hero',   a: 16.4, b: 20.6, segs: [[0.4, 4.9, 1.05]], tag: null,
+    zoom: [[16.4, 1, 830, 467]] },
+  { name: 'bank',   a: 20.6, b: 34.4, segs: [[0.3, 9.6, 1.3], [9.6, 15.5, 1.0]], tag: ['01', 'Paste. Analyze. Understand.'],
+    zoom: [[20.6, 1, 830, 467], [21.6, 1.55, 580, 300], [27.2, 1.55, 580, 300], [28.1, 1.4, 1270, 290], [30.6, 1.4, 1270, 290], [31.5, 1.45, 1270, 730]] },
+  { name: 'scroll', a: 34.4, b: 41.0, segs: [[0, 8.2, 1.3]], tag: ['02', 'Explainable AI, not a black box'],
+    zoom: [[34.4, 1.25, 1250, 480]] },
+  { name: 'assist', a: 41.0, b: 53.2, segs: [[0, 4.3, 1.6], [4.3, 8.0, 4], [8.0, 11.9, 1.2], [11.9, 15.7, 3], [15.7, 20.0, 4], [20.0, 23.6, 1.2]], tag: ['03', 'AI assistant that speaks your language'],
+    zoom: [[41.0, 1.1, 1250, 420], [42.6, 1.45, 1270, 500], [45.4, 1.45, 1270, 500], [46.6, 1.35, 1270, 640], [49.4, 1.35, 1270, 640], [50.3, 1.35, 1270, 760]] },
+  { name: 'ocr',    a: 53.2, b: 59.85, segs: [[0, 6.5, 2.6], [6.5, 9.0, 1.5], [9.0, 11.7, 1.15]], tag: ['04', 'Reads screenshots with on-device OCR'],
+    zoom: [[53.2, 1.25, 620, 450], [56.6, 1.25, 620, 450], [57.5, 1.3, 1250, 420]] },
+  { name: 'legit',  a: 59.85, b: 65.35, segs: [[0, 5.3, 1.8], [5.3, 7.5, 1]], tag: ['05', 'Real messages stay green'],
+    zoom: [[59.85, 1.15, 830, 420], [62.4, 1.15, 830, 420], [63.2, 1.4, 1280, 300]] },
+  { name: 'vi',     a: 65.35, b: 75.2, segs: [[0, 5.3, 2.2], [5.3, 14.9, 1.2]], tag: ['06', 'Vietnamese + family safety'],
+    zoom: [[65.35, 1.2, 830, 460], [67.4, 1.2, 830, 460], [68.4, 1.35, 1250, 450], [70.0, 1.35, 1250, 450], [70.8, 1.4, 1320, 280], [73.2, 1.1, 1000, 600]] },
+  { name: 'dojo',   a: 75.2, b: 83.0, segs: [[0, 12.5, 1.6]], tag: ['07', 'Scam Dojo: train your instincts'],
+    zoom: [[75.2, 1, 830, 467], [76.4, 1.2, 830, 560]] },
+];
+window.CL = CL;
+
+function clipTime(c, lt) {
+  let t = c.segs[0][0], rem = lt;
+  for (const [f, to, r] of c.segs) {
+    const span = (to - f) / r;
+    if (rem <= span) return f + rem * r;
+    rem -= span; t = to;
+  }
+  return t;
+}
+function zoomAt(c, t) {
+  const z = c.zoom; let cur = z[0];
+  for (let i = 1; i < z.length; i++) {
+    const k = eio(prog(t, z[i][0] - 0.9, z[i][0]));
+    if (t < z[i][0] - 0.9) break;
+    cur = [0, lerp(cur[1], z[i][1], k), lerp(cur[2], z[i][2], k), lerp(cur[3], z[i][3], k)];
+  }
+  return cur;
+}
+
+// captions: build chunks from word timings
+const CHUNKS = [];
+for (const [k, st] of Object.entries(VO)) {
+  const m = META[k]; if (!m) continue;
+  let cur = [];
+  m.words.forEach((w, i) => {
+    cur.push({ w: w.w, t: st + w.t, e: st + w.t + w.d });
+    const next = m.words[i + 1];
+    const endSentence = /[.,?!]$/.test(w.w) || (next && m.text.indexOf(w.w + ',') >= 0 && false);
+    if (cur.length >= 6 || !next || endSentence) { CHUNKS.push(cur); cur = []; }
+  });
+}
+// punctuation-aware regrouping using the original text
+(function addPunct() {
+  for (const [k, st] of Object.entries(VO)) {
+    const m = META[k]; if (!m) continue;
+    let pos = 0;
+    for (const w of m.words) {
+      const i = m.text.indexOf(w.w, pos);
+      if (i >= 0) { pos = i + w.w.length; const p = m.text.slice(pos).match(/^[.,?!]+/); w.p = p ? p[0] : ''; }
+    }
+  }
+})();
+CHUNKS.length = 0;
+for (const [k, st] of Object.entries(VO)) {
+  const m = META[k]; if (!m || k === 's12') continue;
+  let cur = [];
+  m.words.forEach((w, i) => {
+    cur.push({ w: w.w + (w.p || ''), t: st + w.t, e: st + w.t + w.d });
+    const brk = /[.?!]/.test(w.p || '') || (/,/.test(w.p || '') && cur.length >= 3) || cur.length >= 7 || i === m.words.length - 1;
+    if (brk) { CHUNKS.push(cur); cur = []; }
+  });
+}
+function wordTime(k, word, nth = 0) {
+  const m = META[k]; let c = 0;
+  for (const w of m.words) if (w.w.toLowerCase().replace(/[^a-z]/g, '') === word) { if (c++ === nth) return VO[k] + w.t; }
+  return null;
+}
+
+function show(id, o, tf) { const e = $(id); e.style.opacity = o; if (tf !== undefined) e.style.transform = tf; }
+function sceneAlpha(name, t, fin = .35, fout = .35) {
+  const [a, b] = SC[name];
+  if (t < a || t > b) return 0;
+  return Math.min(prog(t, a, a + fin), 1 - prog(t, b - fout, b));
+}
+
+let lastSrc = '';
+window.render = async function (t) {
+  // background
+  $('o1').style.transform = `translate(${-200 + Math.sin(t * .21) * 120}px,${-260 + Math.cos(t * .17) * 80}px)`;
+  $('o2').style.transform = `translate(${1350 + Math.cos(t * .19) * 120}px,${300 + Math.sin(t * .23) * 90}px)`;
+  $('o3').style.transform = `translate(${600 + Math.sin(t * .15) * 160}px,${720 + Math.cos(t * .2) * 60}px)`;
+  $('grid').style.transform = `translateY(${(t * 14) % 80}px)`;
+
+  // S1
+  { const al = sceneAlpha('S1', t, .4, .45);
+    const k = prog(t, 4.0, 4.4);
+    show('S1', al, `scale(${1 + t * .012 + k * .08})`); $('S1').style.filter = `blur(${k * 14}px)`;
+    [[ 'n1', .55], ['n2', 1.35], ['n3', 2.05]].forEach(([id, s]) => {
+      const p = prog(t, s, s + .55); const b = back(p);
+      $(id).style.opacity = clamp(p * 3); $(id).style.transform = `translateY(${(1 - b) * -120}px) scale(${.9 + .1 * b})`;
+    });
+    const p = eo(prog(t, 2.0, 2.7)); $('s1t').style.opacity = p; $('s1t').style.transform = `translateX(${(1 - p) * 80}px)`;
+  }
+  // S2
+  { const al = sceneAlpha('S2', t, .4, .5); show('S2', al);
+    const kc = eo(prog(t, 4.75, 6.6));
+    const v = Math.round(1e12 * kc);
+    $('moneyNum').textContent = '$' + v.toLocaleString('en-US') + (kc >= 1 ? '+' : '');
+    const lift = eio(prog(t, 8.3, 9.0));
+    $('money').style.transform = `translateY(${-lift * 235}px) scale(${1 - lift * .3})`;
+    $('moneySub').style.opacity = eo(prog(t, 5.6, 6.2)); $('moneySub').style.transform = `translateY(${-lift * 245}px)`;
+    $('moneySrc').style.opacity = eo(prog(t, 6.0, 6.6)) * (1 - lift * .2); $('moneySrc').style.transform = `translateY(${-lift * 245}px)`;
+    const tw = [wordTime('s2', 'grandparents') ?? 10.6, wordTime('s2', 'parents') ?? 9.9, wordTime('s2', 'students') ?? 11.4];
+    // order in VO: parents, grandparents, students -> cards w2, w1, w3
+    [['w2', tw[1]], ['w1', tw[0]], ['w3', tw[2]]].forEach(([id, s]) => {
+      const p = prog(t, s - .15, s + .45); const b = back(p);
+      $(id).style.opacity = clamp(p * 2.5); $(id).style.transform = `translateY(${(1 - b) * 120}px) scale(${.85 + .15 * b})`;
+    });
+  }
+  // S3 logo
+  { const al = sceneAlpha('S3', t, .05, .45); show('S3', al);
+    const p = prog(t, 13.4, 14.2);
+    $('shield').style.transform = `scale(${.2 + .8 * back(p)}) rotate(${(1 - eo(p)) * -25}deg)`;
+    const pw = eo(prog(t, 13.75, 14.5)); $('word').style.opacity = pw; $('word').style.letterSpacing = `${-.05 + (1 - pw) * .25}em`;
+    const pt = eo(prog(t, 14.4, 15.1)); $('tagl').style.opacity = pt; $('tagl').style.transform = `translateY(${(1 - pt) * 30}px)`;
+    $('logo').style.transform = `translateY(-50%) scale(${1 + prog(t, 13.4, 16.4) * .06})`;
+    [['r1', 13.4], ['r2', 13.65]].forEach(([id, s]) => { const k = prog(t, s, s + 1.4); const r = 100 + eo(k) * 900;
+      Object.assign($(id).style, { width: r + 'px', height: r + 'px', marginLeft: -r / 2 + 'px', marginTop: -r / 2 + 'px', opacity: (1 - k) * .8 * (t >= s ? 1 : 0) }); });
+  }
+  // flash
+  $('flash').style.opacity = Math.max(0, 1 - Math.abs(t - 13.41) / .1) * .6;
+
+  // APP
+  let src = '';
+  { const al = sceneAlpha('SAPP', t, .5, .5); show('SAPP', al);
+    const c = CL.find(c => t >= c.a && t < c.b) || (t >= CL[CL.length - 1].b ? CL[CL.length - 1] : CL[0]);
+    const lt = Math.max(0, t - c.a);
+    const ct = clipTime(c, lt);
+    const fi = Math.min(NFRAMES[c.name] - 1, Math.max(0, Math.floor(ct * 30)));
+    src = `clips/${c.name}/${String(fi).padStart(5, '0')}.jpg`;
+    // entrance tilt
+    const ent = eo(prog(t, 16.4, 17.6));
+    const ex = eio(prog(t, 82.4, 83.0));
+    $('appframe').style.transform = `translateY(${(1 - ent) * 260 - ex * 60}px) rotateX(${(1 - ent) * 28}deg) scale(${(.78 + .22 * ent) * (1 - ex * .08)})`;
+    // zoom
+    const [, z, fx, fy] = zoomAt(c, t);
+    const W = 1660, H = 934;
+    const sx = 1660 / 1920; // clip px -> frame px
+    let tx = W / 2 - fx * sx * z, ty = H / 2 - fy * sx * z;
+    tx = clamp(tx, W - W * z, 0); ty = clamp(ty, H - H * z, 0);
+    $('zoomer').style.transform = `translate(${tx}px,${ty}px) scale(${z})`;
+    // transition between clips: quick fade-through-dark
+    let dip = 0;
+    for (const cc of CL.slice(1)) dip = Math.max(dip, 1 - Math.abs(t - cc.a) / .18);
+    $('viewport').style.filter = `brightness(${1 - clamp(dip) * .85})`;
+    // tag
+    const tg = c.tag;
+    if (tg) {
+      $('tagN').textContent = tg[0]; $('tagL').textContent = tg[1];
+      const pi = back(prog(t, c.a + .15, c.a + .7)), po = eio(prog(t, c.b - .35, c.b));
+      $('tag').style.opacity = clamp(pi * 2) * (1 - po);
+      $('tag').style.transform = `translate(${(1 - pi) * -60}px, 60px)`;
+    } else $('tag').style.opacity = 0;
+  }
+  // S11
+  { const al = sceneAlpha('S11', t, .45, .45); show('S11', al, `scale(${1 + prog(t, 83.0, 90.2) * .04})`);
+    const ws = [wordTime('s11', 'private') ?? 86.6, wordTime('s11', 'explainable') ?? 87.2, wordTime('s11', 'free') ?? 88.2];
+    ['th1', 'th2', 'th3'].forEach((id, i) => { const p = back(prog(t, ws[i] - .12, ws[i] + .35)); $(id).style.opacity = clamp(p * 2); $(id).style.transform = `translateY(${(1 - p) * 50}px)`; });
+    const pos = [[175, 480], [535, 600], [895, 480], [1255, 600], [1615 - 200, 480]];
+    const xs = [150, 510, 870, 1230, 1590 - 150];
+    ['t1', 't2', 't6', 't3', 't4', 't5'].forEach((id, i) => {
+      const s = 83.2 + i * .22; const p = back(prog(t, s, s + .6));
+      const x = 120 + i * 285, y = i % 2 ? 610 : 520;
+      Object.assign($(id).style, { left: x + 'px', top: y + 'px', opacity: clamp(p * 2), transform: `translateY(${(1 - p) * 140 + Math.sin(t * 1.3 + i) * 6}px) scale(${.8 + .2 * p})` });
+    });
+  }
+  // S12
+  { const al = sceneAlpha('S12', t, .5, .01); show('S12', al);
+    const p = back(prog(t, 90.2, 91.0)); $('out').style.transform = `scale(${.85 + .15 * p})`;
+    const ws = [wordTime('s12', 'pause') ?? 91.8, wordTime('s12', 'check') ?? 92.6, wordTime('s12', 'stay') ?? 93.4];
+    ['p1', 'p2', 'p3'].forEach((id, i) => { const q = back(prog(t, ws[i] - .1, ws[i] + .35)); $(id).style.opacity = clamp(q * 2); $(id).style.transform = `translateY(${(1 - q) * 40}px) scale(${.8 + .2 * q})`; });
+    $('credit').style.opacity = eo(prog(t, 94.0, 94.8));
+  }
+  $('fade').style.opacity = Math.max(prog(t, END - 1.2, END), 1 - prog(t, 0, .35));
+
+  // captions
+  const ch = CHUNKS.find(c => t >= c[0].t - .08 && t <= c[c.length - 1].e + .35);
+  const showCap = ch && !(t >= 13.4 && t < 16.2) && !(t >= 83.0);
+  if (showCap) {
+    $('cap').innerHTML = '<div>' + ch.map(w => `<span class="${t >= w.e ? 'on' : t >= w.t ? 'now' : ''}">${w.w}</span>`).join(' ') + '</div>';
+    const pin = eo(prog(t, ch[0].t - .08, ch[0].t + .12));
+    $('cap').style.opacity = pin; $('cap').style.transform = `translateY(${(1 - pin) * 16}px)`;
+  } else $('cap').innerHTML = '';
+
+  // image
+  const img = $('clip');
+  if (src && src !== lastSrc) { img.src = src; lastSrc = src; await img.decode().catch(() => {}); }
+  return true;
+};
+window.SC = SC; window.END = END;
+</script>
+</body></html>
