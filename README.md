@@ -2,6 +2,8 @@
 
 TrustLens is an AI scam shield for the people scammers target most: elderly parents and grandparents, and students far from home. Paste a suspicious text or drop a screenshot. TrustLens scores the risk, **highlights every red flag inside the message**, and explains it in plain language.
 
+🌐 **Live demo:** https://trustlens-lime.vercel.app/
+
 ▶️ **Demo video:** https://youtu.be/ayTKipYnePU
 
 [![TrustLens demo](video/TrustLens_thumbnail.png)](https://youtu.be/ayTKipYnePU)
