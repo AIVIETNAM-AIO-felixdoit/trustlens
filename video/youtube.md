@@ -13,7 +13,7 @@ TrustLens is an AI scam shield. Paste a suspicious text or drop a screenshot. Tr
 🧠 How it works
 • MobileBERT-MNLI transformer (Transformers.js + ONNX Runtime Web) runs zero-shot classification of 6 scam tactics on your device
 • Tesseract LSTM OCR reads screenshots in the browser
-• Fraud-pattern engine: 60+ English & Vietnamese tactics, lookalike domains, risky TLDs, URL shorteners
+• Fraud-pattern engine: 140+ English & Vietnamese scam phrasings in 9 tactic categories, plus lookalike domains, risky TLDs, URL shorteners
 • Hybrid score fusion, explainable by design
 • AI Assistant (NVIDIA Nemotron 3 LLM via OpenRouter) explains the result in your language and answers follow-up questions
 
