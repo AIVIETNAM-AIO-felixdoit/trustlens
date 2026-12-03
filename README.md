@@ -17,6 +17,7 @@ An AI scam shield for the people scammers target most: elderly parents and grand
 ![OpenRouter](https://img.shields.io/badge/LLM-Nemotron_3_via_OpenRouter-76B900?logo=nvidia&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000?logo=vercel&logoColor=white)
 ![No build step](https://img.shields.io/badge/build_step-none-blueviolet)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 ![Hackathon](https://img.shields.io/badge/ML_Empowerment-Build_Challenge_4.0-6D5CFF)
 
 <a href="https://youtu.be/ayTKipYnePU"><img src="video/TrustLens_thumbnail_v2.png" alt="Watch the TrustLens demo" width="720"></a>
@@ -80,6 +81,10 @@ api/chat.js                   serverless LLM proxy (OpenRouter)
 server.js                     local dev server
 video/                        promo video pipeline (Playwright, ffmpeg, edge-tts)
 ```
+
+## License
+
+[MIT](LICENSE) © 2026 Nguyen Vo Duy Tuan
 
 ---
 
